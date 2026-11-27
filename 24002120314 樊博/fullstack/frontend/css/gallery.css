@@ -1,0 +1,254 @@
+/* 姓名：樊博 | 学号：24002120314
+   时间：2026-11-20 | 大模型：deepseek-flash
+   文件：frontend/css/gallery.css —— 科技图集列表页样式 */
+
+.fb_galleryShell {
+  max-width: 1060px;
+}
+
+.fb_galleryTitle {
+  margin-top: 16px;
+  font-size: clamp(30px, 5.4vw, 46px);
+  line-height: 1.2;
+  background: linear-gradient(100deg, #ffffff 0%, #b9c4ff 52%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===== 顶部接口地址栏 ===== */
+.fb_galleryApi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 26px;
+  padding: 14px 16px;
+  border: 1px solid var(--fb-line);
+  border-radius: 14px;
+  background: rgba(18, 26, 51, 0.55);
+  backdrop-filter: blur(10px);
+}
+
+.fb_galleryApi__label {
+  flex: none;
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  color: var(--fb-accent);
+  text-transform: uppercase;
+}
+
+.fb_galleryApi__link {
+  min-width: 0;
+  font-size: 13.5px;
+  color: var(--fb-accent-2);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.fb_galleryApi__link:hover {
+  text-decoration: underline;
+}
+
+.fb_galleryApi__count {
+  margin-left: auto;
+  flex: none;
+  font-size: 12.5px;
+  color: var(--fb-muted);
+  border: 1px solid var(--fb-line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* ===== 图文网格：上图下文 ===== */
+.fb_galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.fb_galleryCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--fb-radius);
+  border: 1px solid var(--fb-line);
+  background: var(--fb-card);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fb_galleryCard__cover {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: linear-gradient(135deg, #16214a, #123f46);
+}
+
+.fb_galleryCard__cover--fallback {
+  background:
+    linear-gradient(135deg, rgba(94, 234, 212, 0.16), rgba(129, 140, 248, 0.2)),
+    #121a33;
+}
+
+.fb_galleryCard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px 18px;
+}
+
+.fb_galleryCard__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--fb-muted);
+}
+
+.fb_galleryCard__category {
+  color: var(--fb-accent);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: rgba(94, 234, 212, 0.07);
+}
+
+.fb_galleryCard__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.fb_galleryCard__title {
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.fb_galleryCard__desc {
+  flex: 1;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--fb-muted);
+}
+
+.fb_backLink {
+  color: var(--fb-accent-2);
+  text-decoration: none;
+}
+
+.fb_backLink:hover {
+  text-decoration: underline;
+}
+
+/* ===== 空状态与错误提示 ===== */
+.fb_galleryEmpty,
+.fb_galleryError {
+  grid-column: 1 / -1;
+  padding: 22px 18px;
+  border-radius: 14px;
+  border: 1px dashed var(--fb-line);
+  color: var(--fb-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.fb_galleryError {
+  border-style: solid;
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+  color: #fca5a5;
+}
+
+/* ===== 加载骨架 ===== */
+.fb_gallerySkeleton {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--fb-radius);
+  border: 1px solid var(--fb-line);
+  background: rgba(18, 26, 51, 0.4);
+}
+
+.fb_gallerySkeleton__cover {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(100deg, rgba(147, 160, 201, 0.08) 20%, rgba(147, 160, 201, 0.2) 40%, rgba(147, 160, 201, 0.08) 60%);
+  background-size: 220% 100%;
+  animation: fb_galleryShimmer 1.4s linear infinite;
+}
+
+.fb_gallerySkeleton__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 18px;
+}
+
+.fb_gallerySkeleton__line {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, rgba(147, 160, 201, 0.08) 20%, rgba(147, 160, 201, 0.2) 40%, rgba(147, 160, 201, 0.08) 60%);
+  background-size: 220% 100%;
+  animation: fb_galleryShimmer 1.4s linear infinite;
+}
+
+.fb_gallerySkeleton__line--tag {
+  height: 16px;
+  width: 34%;
+}
+
+.fb_gallerySkeleton__line--title {
+  height: 18px;
+  width: 76%;
+}
+
+.fb_gallerySkeleton__line--short {
+  width: 48%;
+}
+
+@keyframes fb_galleryShimmer {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* 悬停效果只在支持悬停的设备上启用 */
+@media (hover: hover) {
+  .fb_galleryCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(94, 234, 212, 0.5);
+    box-shadow: 0 16px 36px rgba(3, 8, 22, 0.5);
+  }
+}
+
+@media (max-width: 560px) {
+  .fb_galleryApi__count {
+    margin-left: 0;
+  }
+
+  .fb_galleryGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 用户开启「减少动态效果」时停用骨架动画 */
+@media (prefers-reduced-motion: reduce) {
+  .fb_gallerySkeleton__cover,
+  .fb_gallerySkeleton__line {
+    animation: none;
+  }
+}

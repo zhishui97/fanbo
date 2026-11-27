@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-27 | 大模型：deepseek-flash
+  文件：frontend/vision.html —— 图像识别页（视觉大模型）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 上传图片，视觉大模型返回中文描述">
+  <title>图像识别 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/vision.css">
+</head>
+<body>
+  <main class="fb_shell fb_visShell">
+    <header class="fb_hero">
+      <p class="fb_badge">多模态 · 图像识别</p>
+      <h1 class="fb_visTitle">图像识别</h1>
+      <p class="fb_subtitle">上传图片，后端复用已有的硅基流动 API Key，调用视觉模型返回中文描述。图片只在内存中处理，不写入磁盘。</p>
+      <p class="fb_visApi">接口：<code>POST /api/vision</code> · 支持 JPG / PNG / WebP / GIF / BMP，单张不超过 10MB</p>
+    </header>
+
+    <div class="fb_visGrid">
+      <section class="fb_visPanel">
+        <div class="fb_visPanel__head">
+          <h2>上传图片</h2>
+          <span class="fb_visStatus" id="fb_visStatus" role="status">等待上传</span>
+        </div>
+
+        <div class="fb_visDrop" id="fb_visDrop" tabindex="0" role="button" aria-label="选择或拖拽图片">
+          <input id="fb_visFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+          <div class="fb_visPreviewWrap" id="fb_visPreviewWrap" hidden>
+            <img class="fb_visPreview" id="fb_visPreview" alt="待识别图片预览">
+          </div>
+          <p class="fb_visDrop__title">拖拽图片到这里，或点击选择</p>
+          <p class="fb_visDrop__hint">JPG / PNG / WebP / GIF / BMP，单张 ≤ 10MB</p>
+          <p class="fb_visDrop__file" id="fb_visFileName">尚未选择图片</p>
+        </div>
+
+        <div class="fb_visActions">
+          <button class="fb_visBtn" id="fb_visSubmit" type="button" disabled>识别图片</button>
+          <button class="fb_visGhost" id="fb_visClear" type="button" disabled>清除</button>
+        </div>
+
+        <p class="fb_visNote">使用现有 <code>SILICONFLOW_API_KEY</code>，视觉模型由 <code>backend/.env</code> 的 <code>SILICONFLOW_VISION_MODEL</code> 配置（当前为 <code>Qwen/Qwen3-VL-8B-Instruct</code>）。</p>
+      </section>
+
+      <section class="fb_visPanel fb_visResultPanel">
+        <div class="fb_visPanel__head">
+          <h2>识别结果</h2>
+          <span class="fb_visMeta" id="fb_visMeta">—</span>
+        </div>
+        <div class="fb_visResult" id="fb_visResult" aria-live="polite">
+          <p class="fb_visEmpty">上传图片后点击「识别图片」。</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/vision.js"></script>
+</body>
+</html>

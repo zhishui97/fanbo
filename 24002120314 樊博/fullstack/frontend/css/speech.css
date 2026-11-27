@@ -1,0 +1,392 @@
+/* 姓名：樊博 | 学号：24002120314
+   时间：2026-11-27 | 大模型：deepseek-flash
+   文件：frontend/css/speech.css —— 语音识别页样式 */
+
+.fb_speechShell {
+  max-width: 1080px;
+}
+
+.fb_speechTitle {
+  margin-top: 16px;
+  font-size: clamp(30px, 5.4vw, 46px);
+  line-height: 1.2;
+  background: linear-gradient(100deg, #ffffff 0%, #b9c4ff 52%, #5eead4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fb_speechApi {
+  margin-top: 10px;
+  color: var(--fb-muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.fb_speechApi code {
+  color: var(--fb-accent-2);
+}
+
+.fb_speechGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  margin-top: 24px;
+  align-items: start;
+}
+
+.fb_speechPanel {
+  padding: 20px;
+  border-radius: var(--fb-radius);
+  border: 1px solid var(--fb-line);
+  background: var(--fb-card);
+  backdrop-filter: blur(10px);
+}
+
+.fb_speechPanel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.fb_speechPanel__head h2 {
+  font-size: 19px;
+}
+
+.fb_speechStatus,
+.fb_speechMeta {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  color: var(--fb-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fb_speechStatus {
+  border: 1px solid var(--fb-line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.fb_speechStatus.is-busy {
+  color: var(--fb-accent);
+  border-color: rgba(94, 234, 212, 0.4);
+  background: rgba(94, 234, 212, 0.08);
+}
+
+.fb_speechStatus.is-recording {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(220, 38, 38, 0.14);
+}
+
+.fb_speechStatus.is-ok {
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.45);
+  background: rgba(22, 163, 74, 0.1);
+}
+
+.fb_speechStatus.is-error {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+}
+
+/* ===== 音频选择与预览 ===== */
+.fb_speechDrop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 210px;
+  padding: 20px 16px;
+  border: 2px dashed rgba(147, 160, 201, 0.35);
+  border-radius: 16px;
+  background: rgba(11, 16, 32, 0.35);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.fb_speechDrop:hover,
+.fb_speechDrop:focus-visible,
+.fb_speechDrop.is-dragover {
+  border-color: var(--fb-accent);
+  background: rgba(94, 234, 212, 0.06);
+  outline: none;
+}
+
+.fb_speechAudioWrap {
+  width: 100%;
+}
+
+.fb_speechAudioWrap[hidden] {
+  display: none;
+}
+
+.fb_speechAudio {
+  width: 100%;
+  height: 42px;
+  display: block;
+}
+
+.fb_speechDrop__title {
+  font-size: 16px;
+  color: var(--fb-ink);
+}
+
+.fb_speechDrop__hint {
+  font-size: 12.5px;
+  color: var(--fb-muted);
+}
+
+.fb_speechDrop__file {
+  margin-top: 2px;
+  color: var(--fb-accent-2);
+  font-size: 12.5px;
+  word-break: break-all;
+}
+
+/* ===== 操作区 ===== */
+.fb_speechActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.fb_speechRecord,
+.fb_speechBtn,
+.fb_speechGhost,
+.fb_speechCopy {
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.fb_speechRecord {
+  padding: 10px 18px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  background: rgba(220, 38, 38, 0.1);
+  color: #fca5a5;
+}
+
+.fb_speechRecord:hover {
+  border-color: rgba(248, 113, 113, 0.75);
+}
+
+.fb_speechRecord.is-recording {
+  color: #fee2e2;
+  background: rgba(220, 38, 38, 0.35);
+  animation: fb_speechPulse 1.2s ease-in-out infinite;
+}
+
+.fb_speechBtn {
+  padding: 11px 24px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: #06211d;
+  background: linear-gradient(120deg, #5eead4, #818cf8);
+}
+
+.fb_speechBtn:disabled,
+.fb_speechRecord:disabled,
+.fb_speechGhost:disabled,
+.fb_speechCopy:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.fb_speechGhost {
+  padding: 10px 18px;
+  border: 1px solid var(--fb-line);
+  background: transparent;
+  color: var(--fb-muted);
+}
+
+.fb_speechGhost:hover {
+  color: var(--fb-accent);
+  border-color: rgba(94, 234, 212, 0.4);
+}
+
+.fb_speechLang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fb-muted);
+  font-size: 12.5px;
+}
+
+.fb_speechLang select {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--fb-line);
+  background: rgba(11, 16, 32, 0.65);
+  color: var(--fb-ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.fb_speechLang select:focus {
+  border-color: var(--fb-accent);
+}
+
+.fb_speechNote {
+  margin-top: 14px;
+  color: var(--fb-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ===== 结果区 ===== */
+.fb_speechResult {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 240px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.fb_speechEmpty {
+  padding: 24px 16px;
+  border: 1px dashed var(--fb-line);
+  border-radius: 12px;
+  color: var(--fb-muted);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.fb_speechLoading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--fb-line);
+  background: rgba(11, 16, 32, 0.4);
+  color: var(--fb-muted);
+  font-size: 13.5px;
+}
+
+.fb_speechSpinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(147, 160, 201, 0.25);
+  border-top-color: var(--fb-accent);
+  border-radius: 50%;
+  animation: fb_speechSpin 0.8s linear infinite;
+}
+
+@keyframes fb_speechSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fb_speechError {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+  color: #fca5a5;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+.fb_speechText {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--fb-line);
+  background: rgba(11, 16, 32, 0.45);
+  color: var(--fb-ink);
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.fb_speechResultMeta {
+  color: var(--fb-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.fb_speechResultActions {
+  margin-top: 14px;
+}
+
+.fb_speechCopy {
+  padding: 9px 18px;
+  border: 1px solid var(--fb-line);
+  background: transparent;
+  color: var(--fb-muted);
+}
+
+.fb_speechCopy:hover {
+  color: var(--fb-accent);
+  border-color: rgba(94, 234, 212, 0.4);
+}
+
+.fb_backLink {
+  color: var(--fb-accent-2);
+  text-decoration: none;
+}
+
+.fb_backLink:hover {
+  text-decoration: underline;
+}
+
+@keyframes fb_speechPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(248, 113, 113, 0);
+  }
+}
+
+@media (max-width: 760px) {
+  .fb_speechGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fb_speechPanel {
+    padding: 16px;
+  }
+
+  .fb_speechPanel__head {
+    align-items: flex-start;
+  }
+
+  .fb_speechStatus,
+  .fb_speechMeta {
+    max-width: 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fb_speechDrop {
+    transition: none;
+  }
+
+  .fb_speechRecord.is-recording {
+    animation: none;
+  }
+
+  .fb_speechSpinner {
+    animation: none;
+  }
+}

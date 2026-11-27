@@ -1,0 +1,385 @@
+/* 姓名：樊博 | 学号：24002120314
+   时间：2026-11-27 | 大模型：deepseek-flash
+   文件：frontend/css/guide.css —— 项目总览与综合检测页（浅色教学风） */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.fb_guide-body {
+  margin: 0;
+  padding: 0 20px 60px;
+  background: #f5f8fb;
+  color: #152238;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fb_guide-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.fb_guide-back {
+  display: inline-block;
+  margin: 24px 0 8px;
+  font-size: 13px;
+  color: #1f6feb;
+  text-decoration: none;
+}
+
+.fb_guide-back:hover {
+  text-decoration: underline;
+}
+
+/* ===== 顶部 ===== */
+.fb_guide-hero {
+  padding: 8px 0 22px;
+  text-align: center;
+}
+
+.fb_guide-eyebrow {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  color: #5b708f;
+}
+
+.fb_guide-title {
+  margin: 0 0 12px;
+  font-size: 31px;
+  line-height: 1.35;
+  color: #152238;
+}
+
+.fb_guide-lead {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 14px;
+  color: #5b708f;
+}
+
+.fb_guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.fb_guide-meta span {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid #dbe6f5;
+  background: #fff;
+  color: #47617f;
+  font-size: 12px;
+}
+
+/* ===== 目录 ===== */
+.fb_guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(21, 34, 56, .04);
+}
+
+.fb_guide-toc a {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eef4fd;
+  color: #1a4fa0;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.fb_guide-toc a:hover {
+  background: #dbeafe;
+}
+
+/* ===== 卡片 ===== */
+.fb_guide-card {
+  margin-bottom: 22px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(21, 34, 56, .05);
+  scroll-margin-top: 18px;
+}
+
+.fb_guide-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.fb_guide-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1f6feb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.fb_guide-h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #152238;
+}
+
+.fb_guide-sub {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  color: #8a9ab5;
+}
+
+.fb_guide-card p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.fb_guide-card ol,
+.fb_guide-card ul {
+  margin: 10px 0;
+  padding-left: 22px;
+  font-size: 14px;
+}
+
+.fb_guide-card li {
+  margin: 6px 0;
+}
+
+.fb_guide-card b {
+  color: #152238;
+}
+
+.fb_guide-card a {
+  color: #1f6feb;
+}
+
+.fb_guide-card code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #eef4fd;
+  color: #1a4fa0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  word-break: break-word;
+}
+
+.fb_guide-code {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #eef4fd;
+  color: #1a4fa0;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.fb_guide-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  font-size: 13px;
+}
+
+.fb_guide-flow span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e7f0ff;
+  color: #1a4fa0;
+}
+
+.fb_guide-flow em {
+  color: #8a9ab5;
+  font-style: normal;
+}
+
+.fb_guide-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.fb_guide-stats div {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e3ebf6;
+  background: #f8fbff;
+  text-align: center;
+}
+
+.fb_guide-stats b {
+  display: block;
+  color: #1f6feb;
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+.fb_guide-stats span {
+  color: #8a9ab5;
+  font-size: 12px;
+}
+
+.fb_guide-tip,
+.fb_guide-warn {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.fb_guide-tip {
+  border-left: 3px solid #1f6feb;
+  background: #f2f7ff;
+  color: #2c4a6e;
+}
+
+.fb_guide-warn {
+  border-left: 3px solid #e08a00;
+  background: #fff8ec;
+  color: #7a5200;
+}
+
+/* ===== 截图 ===== */
+.fb_guide-shot {
+  margin: 16px 0 6px;
+}
+
+.fb_guide-shot a {
+  display: block;
+}
+
+.fb_guide-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e3ebf6;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(21, 34, 56, .06);
+}
+
+.fb_guide-shot figcaption {
+  margin-top: 8px;
+  color: #8a9ab5;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ===== 表格 ===== */
+.fb_guide-tableWrap {
+  margin: 12px 0;
+  overflow-x: auto;
+}
+
+.fb_guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.fb_guide-table th,
+.fb_guide-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid #e8eef7;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fb_guide-table th {
+  background: #f5f8fb;
+  color: #2c4a6e;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fb_guide-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.fb_guide-table code {
+  padding: 1px 4px;
+  font-size: 11.5px;
+}
+
+/* ===== 验收清单 ===== */
+.fb_guide-check {
+  margin: 10px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.fb_guide-check li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 14px;
+}
+
+.fb_guide-check li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #1f9d55;
+  font-weight: 700;
+}
+
+.fb_guide-footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #e3ebf6;
+  color: #8a9ab5;
+  font-size: 12px;
+  text-align: center;
+}
+
+.fb_guide-footer p {
+  margin: 4px 0;
+}
+
+@media (max-width: 680px) {
+  .fb_guide-title {
+    font-size: 24px;
+  }
+
+  .fb_guide-card {
+    padding: 20px 18px;
+  }
+
+  .fb_guide-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fb_guide-toc {
+    justify-content: flex-start;
+  }
+
+  .fb_guide-table {
+    min-width: 640px;
+  }
+}

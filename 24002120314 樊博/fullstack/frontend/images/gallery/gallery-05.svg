@@ -1,0 +1,47 @@
+<!-- 姓名：樊博 | 学号：24002120314 | 时间：2026-11-20 | 大模型：deepseek-flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="模块化数据中心机房示意图">
+  <defs>
+    <linearGradient id="fb_g5_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071226"/>
+      <stop offset="0.55" stop-color="#0d2a4a"/>
+      <stop offset="1" stop-color="#123f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#fb_g5_bg)"/>
+  <g fill="rgba(94,234,212,0.05)" stroke="#5eead4" stroke-width="2">
+    <path d="M120 100 H230 V370 H120 Z"/>
+    <path d="M270 80 H390 V370 H270 Z"/>
+    <path d="M430 60 H560 V370 H430 Z"/>
+  </g>
+  <g fill="#5eead4">
+    <rect x="140" y="122" width="70" height="8" rx="3"/>
+    <rect x="140" y="150" width="70" height="8" rx="3"/>
+    <rect x="140" y="178" width="70" height="8" rx="3"/>
+    <rect x="140" y="206" width="70" height="8" rx="3"/>
+    <rect x="290" y="102" width="80" height="8" rx="3"/>
+    <rect x="290" y="130" width="80" height="8" rx="3"/>
+    <rect x="290" y="158" width="80" height="8" rx="3"/>
+    <rect x="290" y="186" width="80" height="8" rx="3"/>
+    <rect x="450" y="82" width="90" height="8" rx="3"/>
+    <rect x="450" y="110" width="90" height="8" rx="3"/>
+    <rect x="450" y="138" width="90" height="8" rx="3"/>
+    <rect x="450" y="166" width="90" height="8" rx="3"/>
+  </g>
+  <g fill="#818cf8">
+    <circle cx="210" cy="122" r="3"/><circle cx="370" cy="102" r="3"/><circle cx="540" cy="82" r="3"/>
+    <circle cx="210" cy="150" r="3"/><circle cx="370" cy="130" r="3"/><circle cx="540" cy="110" r="3"/>
+    <circle cx="210" cy="178" r="3"/><circle cx="370" cy="158" r="3"/><circle cx="540" cy="138" r="3"/>
+  </g>
+  <g stroke="#818cf8" stroke-width="2" stroke-opacity="0.5" fill="none">
+    <path d="M60 300 H120 M60 320 H120 M60 340 H120"/>
+    <path d="M560 300 H600 M560 320 H600 M560 340 H600"/>
+    <path d="M120 370 H560"/>
+  </g>
+  <g fill="#93a0c9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="14">
+    <text x="140" y="265">RACK 01</text>
+    <text x="290" y="245">RACK 02</text>
+    <text x="450" y="225">RACK 03</text>
+  </g>
+  <text x="40" y="420" fill="#e8edff" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="36" font-weight="700" letter-spacing="3">DATA CENTER</text>
+  <text x="42" y="450" fill="#93a0c9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" letter-spacing="2">模块化机房 · 液冷背板</text>
+</svg>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-27 | 大模型：deepseek-flash
+  文件：frontend/speech.html —— 语音识别页（七牛 Qwen-Audio-3.0-ASR-Flash）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 语音识别，上传或录制语音转写成文字">
+  <title>语音识别 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/speech.css">
+</head>
+<body>
+  <main class="fb_shell fb_speechShell">
+    <header class="fb_hero">
+      <p class="fb_badge">语音 · 语音识别</p>
+      <h1 class="fb_speechTitle">语音识别</h1>
+      <p class="fb_subtitle">上传或录制一段语音，后端使用七牛 Qwen-Audio-3.0-ASR-Flash 转写成文字。音频只在内存中处理，不写入磁盘。</p>
+      <p class="fb_speechApi">接口：<code>POST /api/speech</code> · 支持 WAV / MP3 / M4A / WebM / OGG / FLAC，单个不超过 25MB</p>
+    </header>
+
+    <div class="fb_speechGrid">
+      <section class="fb_speechPanel">
+        <div class="fb_speechPanel__head">
+          <h2>输入语音</h2>
+          <span class="fb_speechStatus" id="fb_speechStatus" role="status">等待上传</span>
+        </div>
+
+        <div class="fb_speechDrop" id="fb_speechDrop" tabindex="0" role="button" aria-label="选择或拖拽音频">
+          <input id="fb_speechFile" type="file"
+                 accept=".wav,.mp3,.m4a,.webm,.ogg,.flac,audio/*" hidden>
+          <div class="fb_speechAudioWrap" id="fb_speechAudioWrap" hidden>
+            <audio class="fb_speechAudio" id="fb_speechAudio" controls preload="metadata"></audio>
+          </div>
+          <p class="fb_speechDrop__title">拖拽音频到这里，或点击选择</p>
+          <p class="fb_speechDrop__hint">WAV / MP3 / M4A / WebM / OGG / FLAC，单个 ≤ 25MB</p>
+          <p class="fb_speechDrop__file" id="fb_speechFileName">尚未选择音频</p>
+        </div>
+
+        <div class="fb_speechActions">
+          <button class="fb_speechRecord" id="fb_speechRecord" type="button">开始录音</button>
+          <button class="fb_speechBtn" id="fb_speechSubmit" type="button" disabled>识别语音</button>
+          <button class="fb_speechGhost" id="fb_speechClear" type="button" disabled>清除</button>
+          <label class="fb_speechLang" for="fb_speechLanguage">
+            <span>语言</span>
+            <select id="fb_speechLanguage">
+              <option value="auto" selected>自动识别</option>
+              <option value="zh">中文</option>
+              <option value="en">英文</option>
+              <option value="ja">日语</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="fb_speechNote">录音需要允许浏览器使用麦克风；也可以直接上传音频文件。七牛语音识别按音频时长计费。</p>
+      </section>
+
+      <section class="fb_speechPanel">
+        <div class="fb_speechPanel__head">
+          <h2>识别文字</h2>
+          <span class="fb_speechMeta" id="fb_speechMeta">—</span>
+        </div>
+        <div class="fb_speechResult" id="fb_speechResult" aria-live="polite">
+          <p class="fb_speechEmpty">上传或录制语音后点击「识别语音」。</p>
+        </div>
+        <div class="fb_speechResultActions">
+          <button class="fb_speechCopy" id="fb_speechCopy" type="button" disabled>复制文字</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/speech.js"></script>
+</body>
+</html>

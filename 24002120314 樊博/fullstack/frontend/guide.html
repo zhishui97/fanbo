@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-27 | 大模型：deepseek-flash
+  文件：frontend/guide.html —— 科技资讯站全功能总览、操作流程与综合检测页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="科技资讯站 · 全功能总览、操作流程、实测截图与综合检测">
+  <title>项目总览与综合检测 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body class="fb_guide-body">
+  <div class="fb_guide-wrap">
+    <a class="fb_guide-back" href="index.html">← 返回首页</a>
+
+    <header class="fb_guide-hero">
+      <p class="fb_guide-eyebrow">科 技 资 讯 站 · 全 功 能 总 览</p>
+      <h1 class="fb_guide-title">从数据库到多模态：全部功能怎么用</h1>
+      <p class="fb_guide-lead">
+        本页按真实操作顺序记录：启动服务 → 数据库 / 新闻 / 图集 → AI 聊天 / 在线客服 →
+        知识库 / RAG → 图像识别 / 语音识别。每一步都附本人实测截图、预期结果和综合检测项，照着做即可复现。
+      </p>
+      <div class="fb_guide-meta">
+        <span>姓名：樊博</span>
+        <span>学号：24002120314</span>
+        <span>项目类别：自选</span>
+        <span>后端端口：8314</span>
+      </div>
+      <div class="fb_guide-warn">
+        🌐 <b>在线预览说明：</b>GitHub Pages 只能托管静态页面和截图；数据库、知识库、AI / 视觉 / 语音接口需要 Node 后端。
+        完整交互请在本机双击 <code>start.bat</code> 后访问 <code>http://localhost:8314/</code>。
+      </div>
+    </header>
+
+    <nav class="fb_guide-toc" aria-label="本页目录">
+      <a href="#sec-flow">全局链路</a>
+      <a href="#sec-start">启动服务</a>
+      <a href="#sec-home">首页</a>
+      <a href="#sec-database">数据库</a>
+      <a href="#sec-news">科技新闻</a>
+      <a href="#sec-gallery">科技图集</a>
+      <a href="#sec-chat">AI 聊天</a>
+      <a href="#sec-service">在线客服</a>
+      <a href="#sec-knowledge">知识库管理</a>
+      <a href="#sec-rag">知识库问答</a>
+      <a href="#sec-vision">图像识别</a>
+      <a href="#sec-speech">语音识别</a>
+      <a href="#sec-console">控制台与 Key</a>
+      <a href="#sec-check">综合检测</a>
+      <a href="#sec-faq">常见问题</a>
+      <a href="#sec-accept">验收清单</a>
+    </nav>
+
+    <!-- 0 全局 -->
+    <section class="fb_guide-card" id="sec-flow">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">0</span>
+        <h2 class="fb_guide-h2">先看懂全局：一个后端，十一个页面</h2>
+      </div>
+      <p class="fb_guide-sub">所有功能共用一条请求链路</p>
+
+      <div class="fb_guide-stats">
+        <div><b>10</b><span>功能页面</span></div>
+        <div><b>12</b><span>REST 接口</span></div>
+        <div><b>4</b><span>业务数据表</span></div>
+        <div><b>2</b><span>大模型平台</span></div>
+      </div>
+
+      <div class="fb_guide-flow">
+        <span>浏览器页面</span><em>→</em>
+        <span>自己的后端 /api/*</span><em>→</em>
+        <span>SQLite · 硅基流动 · 七牛云</span><em>→</em>
+        <span>结果原路返回</span>
+      </div>
+
+      <p>
+        数据库、新闻、图集走 <code>GET /api/*</code>；AI 聊天和在线客服走
+        <code>POST /api/chat</code>；知识库走 <code>/api/knowledge*</code>，RAG 问答走
+        <code>POST /api/rag/chat</code>；图像识别走 <code>POST /api/vision</code>，
+        语音识别走 <code>POST /api/speech</code>。
+      </p>
+
+      <div class="fb_guide-tip">
+        🔑 <b>Key 不进前端。</b> 所有 API Key 只放在 <code>backend/.env</code>，
+        浏览器只请求本站接口，由后端带 Key 转发。前端源码、Git 和文档中都没有真实 Key。
+      </div>
+    </section>
+
+    <!-- 1 启动 -->
+    <section class="fb_guide-card" id="sec-start">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">1</span>
+        <h2 class="fb_guide-h2">启动后端并打开页面</h2>
+      </div>
+      <p class="fb_guide-sub">所有功能的前提</p>
+
+      <ol>
+        <li>确认已安装 <b>Node.js 24+</b>；项目根目录已包含 <code>backend/node_modules</code>（没有会自动安装）。</li>
+        <li>双击项目根目录的 <code>start.bat</code>。它会自动进入 <code>backend/</code>，执行 <code>npm run dev</code>，并延迟 2 秒打开浏览器。</li>
+        <li>看到黑色窗口出现 <b>Server running at http://localhost:8314</b> 即成功；保持窗口开启。</li>
+        <li>访问 <b>http://localhost:8314/</b>，从首页进入各功能；<b>不要直接双击 HTML 文件</b>，否则 <code>file://</code> 下接口会失败。</li>
+      </ol>
+
+      <div class="fb_guide-code">start.bat
+# 首页:     http://localhost:8314/
+# 健康检查: http://localhost:8314/api/health
+# 知识库:   http://localhost:8314/knowledge.html
+# 图像识别: http://localhost:8314/vision.html
+# 语音识别: http://localhost:8314/speech.html</div>
+
+      <div class="fb_guide-warn">
+        ⚠️ 如果提示 <code>EADDRINUSE</code>，说明 8314 上已有服务在运行：关闭旧启动窗口后再双击，
+        或直接访问 <code>http://localhost:8314/</code>。修改 <code>.env</code> 后必须重启后端。
+      </div>
+    </section>
+
+    <!-- 2 首页 -->
+    <section class="fb_guide-card" id="sec-home">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">2</span>
+        <h2 class="fb_guide-h2">首页与导航</h2>
+      </div>
+      <p class="fb_guide-sub">项目信息、canvas 动画与全部入口</p>
+
+      <ol>
+        <li>打开 <a href="index.html">index.html</a>，页面上显示姓名、学号、项目类别、技术栈和 canvas 粒子背景动画。</li>
+        <li>首页共 <b>11 个入口</b>：10 个功能页面 + 本页「项目总览」。</li>
+        <li>每张卡片都是链接，点击即可进入对应页面。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/home.png" target="_blank" rel="noopener">
+          <img src="images/guide/home.png" alt="科技资讯站首页实测截图">
+        </a>
+        <figcaption>实测截图：首页项目信息、canvas 粒子动画与全部功能入口。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>检测点：</b>首页是否包含姓名、学号、项目类别；10 个功能页入口是否都能点击；canvas 是否正常绘制。
+      </div>
+    </section>
+
+    <!-- 3 数据库 -->
+    <section class="fb_guide-card" id="sec-database">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">3</span>
+        <h2 class="fb_guide-h2">数据库连接测试</h2>
+      </div>
+      <p class="fb_guide-sub">SQLite 文件能否正常打开</p>
+
+      <ol>
+        <li>打开 <a href="database.html">database.html</a>。</li>
+        <li>数据库文件路径默认 <code>./fb_database.db</code>，点击「测试连接」。</li>
+        <li>成功显示 SQLite 版本、数据库文件路径和数据表数量；输入不存在的路径可测试失败提示。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/database.png" target="_blank" rel="noopener">
+          <img src="images/guide/database.png" alt="数据库连接成功实测截图">
+        </a>
+        <figcaption>实测截图：SQLite 连接成功，显示版本 3.53.1、数据库路径和 5 张表（含 sqlite_sequence）。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>实现：</b><code>POST /api/db-test</code> 用 <code>node:sqlite</code> 打开 <code>DB_FILE</code>，
+        返回 <code>{ code, msg, data }</code>；失败时页面显示红色提示，不白屏。
+      </div>
+    </section>
+
+    <!-- 4 新闻 -->
+    <section class="fb_guide-card" id="sec-news">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">4</span>
+        <h2 class="fb_guide-h2">科技新闻列表</h2>
+      </div>
+      <p class="fb_guide-sub">数据库 → 接口 → 页面第一次全链路</p>
+
+      <ol>
+        <li>打开 <a href="news.html">news.html</a>，顶部显示接口地址 <code>GET /api/news</code> 和新闻总数。</li>
+        <li>页面按发布时间倒序展示 8 条科技新闻，包括标题、摘要、来源和时间。</li>
+        <li>F12 控制台可看到接口返回；改一条数据库记录后刷新，页面内容会变化。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/news.png" target="_blank" rel="noopener">
+          <img src="images/guide/news.png" alt="科技新闻列表实测截图">
+        </a>
+        <figcaption>实测截图：GET /api/news 返回 8 条新闻，按发布时间倒序展示。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>数据表：</b><code>fb_news</code>（id、title、summary、content、source、publish_time、cover_img）；
+        新闻封面为本地 SVG，不依赖网络图片。
+      </div>
+    </section>
+
+    <!-- 5 图集 -->
+    <section class="fb_guide-card" id="sec-gallery">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">5</span>
+        <h2 class="fb_guide-h2">科技图集</h2>
+      </div>
+      <p class="fb_guide-sub">新建数据表，网格上图下文</p>
+
+      <ol>
+        <li>打开 <a href="gallery.html">gallery.html</a>，顶部显示接口地址 <code>GET /api/gallery</code>。</li>
+        <li>页面用响应式网格展示 8 条图文数据，每张卡片包含图片、分类、标题、描述和创建时间。</li>
+        <li>图片加载失败时显示渐变占位块，不会出现破图图标；手机宽度下自动变成单列。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/gallery.png" target="_blank" rel="noopener">
+          <img src="images/guide/gallery.png" alt="科技图集实测截图">
+        </a>
+        <figcaption>实测截图：GET /api/gallery 返回 8 条图文，按创建时间倒序展示。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>数据表：</b><code>fb_gallery</code>（id、title、description、img_url、category、create_time）；
+        网格使用 <code>repeat(auto-fill, minmax(240px, 1fr))</code>。
+      </div>
+    </section>
+
+    <!-- 6 AI 聊天 -->
+    <section class="fb_guide-card" id="sec-chat">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">6</span>
+        <h2 class="fb_guide-h2">AI 聊天</h2>
+      </div>
+      <p class="fb_guide-sub">前端 → 自己的后端 → 大模型</p>
+
+      <ol>
+        <li>打开 <a href="chat.html">chat.html</a>，默认使用硅基流动，顶部可切换平台。</li>
+        <li>输入问题，Enter 发送（Shift+Enter 换行）；等待时显示「正在思考…」。</li>
+        <li>连续追问「我刚才问了什么」可验证多轮对话；F12 和后端黑窗口可看到请求/响应数据。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/chat.png" target="_blank" rel="noopener">
+          <img src="images/guide/chat.png" alt="AI 聊天实测截图">
+        </a>
+        <figcaption>实测截图：提问「你好，请用一句话介绍你自己」，AI 返回简洁的自我介绍。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>链路：</b><code>POST /api/chat</code> 接收完整 <code>messages</code> 数组，后端带 Key 转发，
+        前端不接触 Key；多轮对话靠每次发送完整历史。
+      </div>
+    </section>
+
+    <!-- 7 在线客服 -->
+    <section class="fb_guide-card" id="sec-service">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">7</span>
+        <h2 class="fb_guide-h2">在线客服：中华美食街</h2>
+      </div>
+      <p class="fb_guide-sub">客服人设 + 平台热切换</p>
+
+      <ol>
+        <li>打开 <a href="service.html">service.html</a>，默认七牛云，顶部平台下拉可切到硅基流动。</li>
+        <li>只回答营业时间、招牌菜、配送范围三类问题；其他问题礼貌拒绝并引导留言。</li>
+        <li>切到硅基流动后提问「你们营业到几点？」，会正确回答 10:00-22:00（本截图即切换后的实测）。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/service.png" target="_blank" rel="noopener">
+          <img src="images/guide/service.png" alt="在线客服实测截图">
+        </a>
+        <figcaption>实测截图：从七牛切到硅基流动后，客服正确回答营业时间 10:00-22:00。</figcaption>
+      </figure>
+
+      <div class="fb_guide-warn">
+        ⚠️ 七牛 <code>qiniu/conatus-free</code> 目前可能需要实名认证或触发免费模型全局限流；
+        页面会显示 403/429 友好提示，此时可先在顶部切到硅基流动演示客服人设，认证后再切回七牛。
+      </div>
+
+      <div class="fb_guide-tip">
+        🧠 <b>五种测试问题：</b>营业时间、招牌菜、配送范围三类应回答；写代码、问天气两类应礼貌拒绝并引导留言。
+        system 提示词中限定角色、固定业务事实和拒绝话术，详见 <code>backend/fb_llm_test.md</code>。
+      </div>
+    </section>
+
+    <!-- 8 知识库管理 -->
+    <section class="fb_guide-card" id="sec-knowledge">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">8</span>
+        <h2 class="fb_guide-h2">知识库管理</h2>
+      </div>
+      <p class="fb_guide-sub">上传、解析、查看片段、删除</p>
+
+      <ol>
+        <li>打开 <a href="knowledge.html">knowledge.html</a>，查看文件数、片段数和已上传文件。</li>
+        <li>拖拽或选择文件上传，支持 TXT / PDF / DOC / DOCX / PPT / PPTX，单文件 ≤ 10MB。</li>
+        <li>点击「查看片段」可查看解析出的文本；点击「删除」会同时删除数据库片段和物理文件。</li>
+        <li>首次启动自动导入 2 个样例：科技资讯站客服 FAQ DOCX + 中华美食街客服培训 PPTX，共 4 个片段。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/knowledge.png" target="_blank" rel="noopener">
+          <img src="images/guide/knowledge.png" alt="知识库管理实测截图">
+        </a>
+        <figcaption>实测截图：知识库 2 个文件、4 个片段；支持上传、查看片段和删除。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>解析：</b>DOCX 用 mammoth，PDF 用 pdf-parse，PPTX 用 adm-zip 读取幻灯片 XML，
+        DOC 用 word-extractor；文件用 Multer 内存保存，不写入磁盘。
+      </div>
+    </section>
+
+    <!-- 9 RAG -->
+    <section class="fb_guide-card" id="sec-rag">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">9</span>
+        <h2 class="fb_guide-h2">知识库问答（RAG）</h2>
+      </div>
+      <p class="fb_guide-sub">先检索片段，再让大模型基于片段回答</p>
+
+      <ol>
+        <li>打开 <a href="rag.html">rag.html</a>，页面顶部显示知识库文件数和片段数。</li>
+        <li>提问，例如「科技资讯站有哪些页面？」；后端先检索 Top 5 相关片段，再拼接提示词调用大模型。</li>
+        <li>回答下方可展开「引用来源」，查看文件名、片段序号、相关度和摘要。</li>
+        <li>如果知识库没有命中，页面会直接提示「知识库中没有找到相关内容」，不编造。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/rag.png" target="_blank" rel="noopener">
+          <img src="images/guide/rag.png" alt="知识库问答实测截图">
+        </a>
+        <figcaption>实测截图：检索到 3 个 DOCX 片段，回答科技资讯站页面清单并附引用来源。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>实现：</b>本地中文二元组 + 英文/数字词关键词相关度检索，默认 Top 5；不依赖外部向量数据库。
+        后端会在 <code>[知识库问答] 发送给大模型的数据</code> / <code>接收自大模型的数据</code> 中打印完整消息和原始返回。
+      </div>
+    </section>
+
+    <!-- 10 图像识别 -->
+    <section class="fb_guide-card" id="sec-vision">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">10</span>
+        <h2 class="fb_guide-h2">图像识别</h2>
+      </div>
+      <p class="fb_guide-sub">上传图片 → 返回中文描述</p>
+
+      <ol>
+        <li>打开 <a href="vision.html">vision.html</a>，选择或拖拽一张 JPG / PNG / WebP / GIF / BMP 图片（≤ 10MB）。</li>
+        <li>页面显示缩略预览，点击「识别图片」，等待「识别中…」。</li>
+        <li>右侧显示中文描述、所用模型（<code>Qwen/Qwen3-VL-8B-Instruct</code>）、服务商和 tokens。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/vision.png" target="_blank" rel="noopener">
+          <img src="images/guide/vision.png" alt="图像识别实测截图">
+        </a>
+        <figcaption>实测截图：上传红色圆形 + 蓝色矩形测试图，模型返回主体、颜色、文字和整体氛围描述。</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>链路：</b>前端 <code>POST /api/vision</code> 上传图片；后端转成 data URL 和 OpenAI 兼容的
+        <code>image_url</code> 多模态消息，复用现有硅基流动 Key 调用视觉模型；图片不落盘。
+      </div>
+    </section>
+
+    <!-- 11 语音 -->
+    <section class="fb_guide-card" id="sec-speech">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">11</span>
+        <h2 class="fb_guide-h2">语音识别</h2>
+      </div>
+      <p class="fb_guide-sub">录音或上传音频 → 输出文字</p>
+
+      <ol>
+        <li>打开 <a href="speech.html">speech.html</a>。</li>
+        <li><b>方式一：</b>点击「开始录音」，允许麦克风权限，说话后点击「停止录音」；浏览器会自动转成 16kHz 单声道 WAV。</li>
+        <li><b>方式二：</b>直接拖拽或选择 WAV / MP3 / M4A / WebM / OGG / FLAC，单文件 ≤ 25MB。</li>
+        <li>选择语言（默认自动识别）后点击「识别语音」，右侧显示文字、模型和音频时长，可一键复制。</li>
+      </ol>
+
+      <figure class="fb_guide-shot">
+        <a href="images/guide/speech.png" target="_blank" rel="noopener">
+          <img src="images/guide/speech.png" alt="语音识别实测截图">
+        </a>
+        <figcaption>实测截图：6 秒中文语音，七牛 qwen/qwen-audio-3.0-asr-flash 转写为「你好，欢迎使用语音识别功能。今天天气不错。」</figcaption>
+      </figure>
+
+      <div class="fb_guide-tip">
+        🧠 <b>容错：</b>没有检测到语音时提示「没有识别到有效语音内容」；录音需要 localhost/HTTPS 和麦克风权限；
+        七牛 ASR 按音频时长计费。
+      </div>
+    </section>
+
+    <!-- 12 控制台与 Key -->
+    <section class="fb_guide-card" id="sec-console">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">12</span>
+        <h2 class="fb_guide-h2">控制台数据与 Key 安全</h2>
+      </div>
+      <p class="fb_guide-sub">能看见发送/接收的数据，也要保证 Key 不泄露</p>
+
+      <p>后端黑窗口会按功能打印发送给大模型的数据和接收到的原始 JSON，标签包括：</p>
+
+      <div class="fb_guide-code">========== [AI 聊天] 发送给大模型的数据 ==========
+{ provider, model, messages, temperature, max_tokens }
+========== [AI 聊天] 接收自大模型的数据 ==========
+{ choices: [...] }
+
+========== [知识库问答] 发送给大模型的数据 ==========
+{ provider, model, messages, ... }   ← messages 含检索到的知识片段
+========== [知识库问答] 接收自大模型的数据 ==========
+{ choices: [...] }
+
+========== [图像识别] 发送给大模型的数据 ==========
+{ model, messages: [ { text }, { image_url: "<图片 data URL: ...>" } ] }
+========== [图像识别] 接收自大模型的数据 ==========
+{ choices: [...] }
+
+========== [语音识别] 发送给七牛 ASR 的数据 ==========
+{ model, url, fileName, mimeType, size, language }
+========== [语音识别] 接收自七牛 ASR 的数据 ==========
+{ "text": "...", "usage": { "seconds": 6 } }</div>
+
+      <ul class="fb_guide-check">
+        <li>API Key 只存在于 <code>backend/.env</code>，且 <code>.env</code> 已被 <code>.gitignore</code> 排除。</li>
+        <li>前端源码、HTML、CSS、JS、接口响应中没有真实 Key；图片日志中的 data URL 只显示占位信息。</li>
+        <li><code>fanbo_prompt.md</code> 中的 Key 已脱敏为 <code>sk-****</code>；Git 跟踪文件和项目文件中没有真实 Key。</li>
+        <li>已用脚本扫描全部项目文件：真实 Key 只命中被忽略的 <code>backend/.env</code>。</li>
+      </ul>
+
+      <div class="fb_guide-tip">
+        🧠 <b>交作业前：</b>不要把 <code>.env</code>、数据库文件、带 Key 的截图提交到 Git；
+        换 Key 只改 <code>.env</code> 并重启后端，不要改前端代码。
+      </div>
+    </section>
+
+    <!-- 13 综合检测表 -->
+    <section class="fb_guide-card" id="sec-check">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">13</span>
+        <h2 class="fb_guide-h2">综合检测表</h2>
+      </div>
+      <p class="fb_guide-sub">一眼看完每个模块的页面、接口和实测结果</p>
+
+      <div class="fb_guide-tableWrap">
+        <table class="fb_guide-table">
+          <thead>
+            <tr><th>模块</th><th>页面</th><th>接口</th><th>实测结果</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>首页</td><td>index.html</td><td>—</td><td>姓名/学号/类别 + canvas + 11 个入口</td><td>✅</td></tr>
+            <tr><td>数据库</td><td>database.html</td><td>POST /api/db-test</td><td>SQLite 3.53.1，连接成功</td><td>✅</td></tr>
+            <tr><td>科技新闻</td><td>news.html</td><td>GET /api/news</td><td>8 条，按发布时间倒序</td><td>✅</td></tr>
+            <tr><td>科技图集</td><td>gallery.html</td><td>GET /api/gallery</td><td>8 条，响应式网格</td><td>✅</td></tr>
+            <tr><td>AI 聊天</td><td>chat.html</td><td>POST /api/chat</td><td>回答正常，多轮对话正常</td><td>✅</td></tr>
+            <tr><td>在线客服</td><td>service.html</td><td>POST /api/chat</td><td>客服人设生效，平台可切换</td><td>✅（七牛需认证/限流，可切硅基流动）</td></tr>
+            <tr><td>知识库管理</td><td>knowledge.html</td><td>/api/knowledge*</td><td>2 个文件、4 个片段</td><td>✅</td></tr>
+            <tr><td>RAG 问答</td><td>rag.html</td><td>POST /api/rag/chat</td><td>命中片段并附引用来源</td><td>✅</td></tr>
+            <tr><td>图像识别</td><td>vision.html</td><td>POST /api/vision</td><td>返回中文描述</td><td>✅</td></tr>
+            <tr><td>语音识别</td><td>speech.html</td><td>POST /api/speech</td><td>6 秒语音转写成功</td><td>✅</td></tr>
+            <tr><td>Key 安全</td><td>—</td><td>—</td><td>Key 只在 .env；扫描无泄露</td><td>✅</td></tr>
+            <tr><td>手机适配</td><td>全部页面</td><td>—</td><td>390px 视口无横向溢出</td><td>✅</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 14 FAQ -->
+    <section class="fb_guide-card" id="sec-faq">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">14</span>
+        <h2 class="fb_guide-h2">常见问题速查</h2>
+      </div>
+      <p class="fb_guide-sub">先看现象，再定位问题</p>
+
+      <div class="fb_guide-tableWrap">
+        <table class="fb_guide-table">
+          <thead>
+            <tr><th>现象</th><th>原因</th><th>解决</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>页面打不开 / 接口 404</td><td>后端没启动，或用 file:// 直接打开 HTML</td><td>双击 start.bat，通过 http://localhost:8314/ 访问</td></tr>
+            <tr><td>提示 EADDRINUSE</td><td>8314 已有旧服务在运行</td><td>关闭旧启动窗口，或直接访问已有服务</td></tr>
+            <tr><td>改了 .env 不生效</td><td>后端只在启动时读取环境变量</td><td>关闭黑窗口，重新双击 start.bat</td></tr>
+            <tr><td>七牛客服 403 / 429</td><td>需实名认证或免费模型全局限流</td><td>完成认证后重试，或切到硅基流动</td></tr>
+            <tr><td>知识库上传解析失败</td><td>格式不支持、文件损坏或超过 10MB</td><td>转成 DOCX/PPTX/PDF/TXT，或压缩后重试</td></tr>
+            <tr><td>图像识别失败</td><td>不是图片、图片超过 10MB 或模型不可用</td><td>换 JPG/PNG/WebP/GIF/BMP，压缩后重试</td></tr>
+            <tr><td>语音识别无结果</td><td>录音静音、太短、麦克风未授权或格式不支持</td><td>允许麦克风、录 2 秒以上，或上传 WAV/MP3</td></tr>
+            <tr><td>刷新后仍是旧界面</td><td>浏览器缓存旧 CSS/JS</td><td>按 Ctrl + F5 强制刷新</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 15 验收 -->
+    <section class="fb_guide-card" id="sec-accept">
+      <div class="fb_guide-step">
+        <span class="fb_guide-num">15</span>
+        <h2 class="fb_guide-h2">验收清单</h2>
+      </div>
+      <p class="fb_guide-sub">逐项打勾即可交作业</p>
+
+      <ul class="fb_guide-check">
+        <li>双击 <code>start.bat</code> 能在 8314 启动，首页通过 <code>http://localhost:8314/</code> 打开。</li>
+        <li>首页包含姓名、学号、项目类别、canvas 动画和全部页面入口。</li>
+        <li>数据库连接成功/失败都有颜色提示，失败不白屏。</li>
+        <li>新闻页和图文页都能显示接口地址与数据库真实数据，各 8 条。</li>
+        <li>AI 聊天能回答，连续追问「我刚才问了什么」能答上来。</li>
+        <li>在线客服只回答三类问题，越界问题礼貌拒绝；平台下拉可切换。</li>
+        <li>知识库能上传/解析/查看片段/删除，当前 2 个文件、4 个片段。</li>
+        <li>RAG 问答能命中知识片段并显示引用来源；无命中时不编造。</li>
+        <li>图像识别能上传图片并返回中文描述。</li>
+        <li>语音识别能上传/录制语音并输出文字，状态行显示 qwen/qwen-audio-3.0-asr-flash。</li>
+        <li>后端控制台能看到发送给大模型的数据和接收自大模型的数据。</li>
+        <li>API Key 只在 <code>backend/.env</code>，前端源码和 Git 中没有明文 Key。</li>
+        <li>390px 手机视口下主要页面无横向溢出。</li>
+      </ul>
+
+      <div class="fb_guide-tip">
+        🧠 <b>答辩时可以这样说：</b>前端只负责展示和收集输入，所有 Key、数据库和模型调用都在后端；
+        文本、图片、语音、知识库分别走独立接口，但统一用 <code>{ code, msg, data }</code> 返回。
+      </div>
+    </section>
+
+    <footer class="fb_guide-footer">
+      <p>科技资讯站 · 高级网页设计 2026-2027-1 · 樊博 · 24002120314</p>
+      <p>本页所有截图均为项目在 http://localhost:8314/ 下的真实运行截图。</p>
+    </footer>
+  </div>
+</body>
+</html>

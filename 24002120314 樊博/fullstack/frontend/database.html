@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-20 | 大模型：deepseek-flash
+  文件：frontend/database.html —— 数据库连接测试页（SQLite）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 数据库连接测试">
+  <title>数据库连接测试 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/database.css">
+</head>
+<body>
+  <main class="fb_shell fb_dbShell">
+    <header class="fb_hero">
+      <p class="fb_badge">第 4 步 · 数据库连接</p>
+      <h1 class="fb_dbTitle">数据库连接测试</h1>
+      <p class="fb_subtitle">本项目使用 SQLite（Node 内置 node:sqlite），无需用户名和密码，测试内容为数据库文件能否正常打开。</p>
+    </header>
+
+    <section class="fb_dbPanel" aria-label="连接测试">
+      <p class="fb_dbApi">
+        接口地址：<a id="fb_apiLink" href="/api/db-test">/api/db-test</a>
+      </p>
+
+      <form class="fb_dbForm" id="fb_dbForm">
+        <label class="fb_dbLabel" for="fb_dbFile">数据库文件路径</label>
+        <input class="fb_dbInput" id="fb_dbFile" name="fb_dbFile" type="text"
+               value="./fb_database.db" autocomplete="off" spellcheck="false">
+        <p class="fb_dbHint">与 backend/.env 的 DB_FILE 对应；留空则直接使用 .env 中的值。也可以输入一个不存在的路径来测试失败提示。</p>
+        <button class="fb_dbBtn" id="fb_testBtn" type="submit">测试连接</button>
+      </form>
+
+      <div class="fb_dbResult" id="fb_result" role="status" aria-live="polite">
+        <p class="fb_dbResult__text">尚未测试，点击「测试连接」开始。</p>
+      </div>
+    </section>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/database.js"></script>
+</body>
+</html>

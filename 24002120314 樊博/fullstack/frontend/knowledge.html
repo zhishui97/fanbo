@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-25 | 大模型：deepseek-flash
+  文件：frontend/knowledge.html —— 知识库文件上传与管理页（RAG）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · RAG 知识库文件上传与解析管理">
+  <title>知识库管理 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/knowledge.css">
+</head>
+<body>
+  <main class="fb_shell fb_kbShell">
+    <header class="fb_hero">
+      <p class="fb_badge">RAG · 知识库管理</p>
+      <h1 class="fb_kbTitle">知识库管理</h1>
+      <p class="fb_subtitle">上传 TXT / PDF / DOC / DOCX / PPT / PPTX，后端解析成文本片段存入 SQLite；知识库问答页会先检索片段，再交给大模型回答。</p>
+      <p class="fb_kbApi">接口：<code>GET /api/knowledge</code> · <code>POST /api/knowledge/upload</code></p>
+    </header>
+
+    <section class="fb_kbStats" aria-label="知识库统计">
+      <article class="fb_kbStat">
+        <span class="fb_kbStat__num" id="fb_kbFileCount">0</span>
+        <span class="fb_kbStat__label">知识库文件</span>
+      </article>
+      <article class="fb_kbStat">
+        <span class="fb_kbStat__num" id="fb_kbChunkCount">0</span>
+        <span class="fb_kbStat__label">文本片段</span>
+      </article>
+      <article class="fb_kbStat">
+        <span class="fb_kbStat__num">6</span>
+        <span class="fb_kbStat__label">支持格式</span>
+      </article>
+    </section>
+
+    <section class="fb_kbPanel">
+      <div class="fb_kbPanel__head">
+        <h2>上传知识库文件</h2>
+        <span class="fb_kbStatus" id="fb_kbUploadStatus" role="status">等待上传</span>
+      </div>
+
+      <div class="fb_kbDrop" id="fb_kbDrop" tabindex="0" role="button" aria-label="选择或拖拽知识库文件">
+        <input class="fb_kbFileInput" id="fb_kbFile" type="file"
+               accept=".txt,.pdf,.doc,.docx,.ppt,.pptx" multiple>
+        <p class="fb_kbDrop__title">拖拽文件到这里，或点击选择文件</p>
+        <p class="fb_kbDrop__hint">支持 TXT / PDF / DOC / DOCX / PPT / PPTX，单个文件不超过 10MB</p>
+        <p class="fb_kbDrop__selected" id="fb_kbSelectedFiles">尚未选择文件</p>
+      </div>
+
+      <div class="fb_kbActions">
+        <button class="fb_kbBtn" id="fb_kbUploadBtn" type="button">上传并解析</button>
+        <a class="fb_kbLink" href="rag.html">去知识库问答 →</a>
+      </div>
+      <p class="fb_kbNote">首次启动会自动导入 2 个样例文件（科技资讯站客服 FAQ DOCX + 中华美食街客服培训 PPTX）。</p>
+    </section>
+
+    <section class="fb_kbPanel">
+      <div class="fb_kbPanel__head">
+        <h2>已上传文件</h2>
+        <button class="fb_kbGhostBtn" id="fb_kbRefresh" type="button">刷新</button>
+      </div>
+      <div class="fb_kbList" id="fb_kbList" aria-live="polite">
+        <p class="fb_kbEmpty">加载中…</p>
+      </div>
+    </section>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <div class="fb_kbModal" id="fb_kbModal" hidden>
+    <div class="fb_kbModal__mask" data-fb-kb-close="1"></div>
+    <div class="fb_kbModal__dialog" role="dialog" aria-modal="true" aria-labelledby="fb_kbModalTitle">
+      <div class="fb_kbModal__head">
+        <h2 id="fb_kbModalTitle">文件片段</h2>
+        <button class="fb_kbModal__close" type="button" data-fb-kb-close="1" aria-label="关闭">×</button>
+      </div>
+      <div class="fb_kbModal__body" id="fb_kbChunks"></div>
+    </div>
+  </div>
+
+  <script src="js/knowledge.js"></script>
+</body>
+</html>

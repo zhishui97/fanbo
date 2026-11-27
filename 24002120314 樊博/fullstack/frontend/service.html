@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-25 | 大模型：deepseek-flash
+  文件：frontend/service.html —— 中华美食街在线客服页（LLM 应用第 3 步）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 七牛云大模型在线客服">
+  <title>在线客服 · 中华美食街</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+  <main class="fb_shell fb_chatShell fb_chatShell--service"
+        data-fb-provider="qiniu" data-fb-persona="service">
+    <header class="fb_hero">
+      <p class="fb_badge">LLM 应用 · 第 3 步</p>
+      <h1 class="fb_chatTitle">中华美食街 · 在线客服</h1>
+      <p class="fb_subtitle">默认七牛云 Conatus Free（qiniu/conatus-free），可在顶部切换平台；只回答营业时间、招牌菜和配送范围，其他问题礼貌引导留言。</p>
+    </header>
+
+    <section class="fb_chatFacts" aria-label="服务范围">
+      <span class="fb_chatFact"><b>营业时间</b> 每天 10:00-22:00</span>
+      <span class="fb_chatFact"><b>招牌菜</b> 麻辣香锅 / 炭火烤鱼 / 手工酸辣粉</span>
+      <span class="fb_chatFact"><b>配送范围</b> 门店周边 3 公里内</span>
+    </section>
+
+    <section class="fb_chatApi" aria-label="接口地址与模型平台">
+      <span class="fb_chatApi__label">接口地址</span>
+      <span class="fb_chatApi__link" id="fb_chatApiLink">/api/chat</span>
+      <label class="fb_chatProvider" for="fb_chatProvider">
+        <span class="fb_chatProvider__label">平台</span>
+        <select class="fb_chatProvider__select" id="fb_chatProvider">
+          <option value="siliconflow">硅基流动</option>
+          <option value="qiniu" selected>七牛云</option>
+        </select>
+      </label>
+      <span class="fb_chatApi__status" id="fb_chatStatus" role="status">就绪</span>
+    </section>
+
+    <section class="fb_chatPanel" aria-label="在线客服聊天窗口">
+      <div class="fb_chatMessages" id="fb_chatMessages" aria-live="polite" aria-label="客服消息"></div>
+
+      <form class="fb_chatComposer" id="fb_chatForm">
+        <label class="fb_chatSrOnly" for="fb_chatInput">输入你的问题</label>
+        <textarea class="fb_chatInput" id="fb_chatInput" rows="1" maxlength="1000"
+                  placeholder="请输入你的问题…"></textarea>
+        <button class="fb_chatSend" id="fb_chatSend" type="submit">发送</button>
+      </form>
+
+      <p class="fb_chatHint">可以试问：营业时间？招牌菜有哪些？配送范围多大？也可以问一个编程题，看看会不会被礼貌拒绝。</p>
+    </section>
+
+    <details class="fb_chatNote">
+      <summary>为什么这样写能“管住”模型？</summary>
+      <p>system 提示词先限定客服角色和三类允许回答的问题，再把营业时间、招牌菜、配送范围写成固定事实，减少模型自由发挥；同时给出“不能回答时”的固定话术，让模型有明确的拒绝出口。最后明确禁止编造价格、优惠和配送承诺，进一步缩小回答范围。</p>
+      <p>system 消息的优先级高于普通用户消息，但用户仍可能诱导模型越界，所以还需要固定的业务事实和清晰的边界，而不能只写一句“你是客服”。</p>
+    </details>
+
+    <p class="fb_chatConfigNote">首次使用七牛免费模型需完成实名认证；若页面提示 403 或 429，可先在顶部切换到硅基流动演示客服人设，完成认证后再切回七牛。</p>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-20 | 大模型：deepseek-flash
+  文件：frontend/index.html —— 项目首页（导航 + canvas 背景动画）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="高级网页设计全栈项目：科技资讯站">
+  <title>科技资讯站 · 樊博 · 24002120314</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景粒子动画画布 -->
+  <canvas id="fb_canvas" class="fb_canvas" aria-hidden="true"></canvas>
+
+  <main class="fb_shell">
+    <header class="fb_hero">
+      <p class="fb_badge">高级网页设计 · 全栈项目</p>
+      <h1 class="fb_title">科技资讯站</h1>
+      <p class="fb_subtitle">原生 HTML / CSS / JavaScript + Node.js / Express / SQLite</p>
+      <ul class="fb_meta">
+        <li class="fb_meta__item">姓名：樊博</li>
+        <li class="fb_meta__item">学号：24002120314</li>
+        <li class="fb_meta__item">项目类别：自选</li>
+      </ul>
+    </header>
+
+    <nav class="fb_nav" aria-label="页面导航">
+      <a class="fb_card" href="index.html">
+        <span class="fb_card__tag">当前页面</span>
+        <h2 class="fb_card__title">首页</h2>
+        <p class="fb_card__desc">项目入口 · 页面导航与 canvas 粒子背景动画</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="database.html">
+        <span class="fb_card__tag">已上线</span>
+        <h2 class="fb_card__title">数据库连接</h2>
+        <p class="fb_card__desc">database.html · 测试 SQLite 数据库连接状态</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="news.html">
+        <span class="fb_card__tag">已上线</span>
+        <h2 class="fb_card__title">科技新闻</h2>
+        <p class="fb_card__desc">news.html · 数据库驱动的科技新闻列表</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="gallery.html">
+        <span class="fb_card__tag">已上线</span>
+        <h2 class="fb_card__title">图文列表</h2>
+        <p class="fb_card__desc">gallery.html · 上图下文的图文卡片</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="chat.html">
+        <span class="fb_card__tag">已上线</span>
+        <h2 class="fb_card__title">AI 聊天</h2>
+        <p class="fb_card__desc">chat.html · 后端转发硅基流动大模型</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="service.html">
+        <span class="fb_card__tag">已上线</span>
+        <h2 class="fb_card__title">在线客服</h2>
+        <p class="fb_card__desc">service.html · 七牛云客服人设（营业时间 / 招牌菜 / 配送范围）</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="knowledge.html">
+        <span class="fb_card__tag">RAG</span>
+        <h2 class="fb_card__title">知识库管理</h2>
+        <p class="fb_card__desc">knowledge.html · 上传解析 DOCX / PPTX / PDF / TXT，管理 RAG 知识库</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="rag.html">
+        <span class="fb_card__tag">RAG</span>
+        <h2 class="fb_card__title">知识库问答</h2>
+        <p class="fb_card__desc">rag.html · 检索知识片段 + 大模型回答，附引用来源</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="vision.html">
+        <span class="fb_card__tag">多模态</span>
+        <h2 class="fb_card__title">图像识别</h2>
+        <p class="fb_card__desc">vision.html · 上传图片，视觉模型返回中文描述</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="speech.html">
+        <span class="fb_card__tag">语音</span>
+        <h2 class="fb_card__title">语音识别</h2>
+        <p class="fb_card__desc">speech.html · 上传或录制语音，转写成文字</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+
+      <a class="fb_card" href="guide.html">
+        <span class="fb_card__tag">验收</span>
+        <h2 class="fb_card__title">项目总览</h2>
+        <p class="fb_card__desc">guide.html · 全功能操作流程、实测截图与综合检测</p>
+        <span class="fb_card__link">进入 →</span>
+      </a>
+    </nav>
+
+    <footer class="fb_footer">
+      <p>高级网页设计 · 2026-2027-1 学期 · 樊博 · 24002120314</p>
+    </footer>
+  </main>
+
+  <script src="js/index.js"></script>
+</body>
+</html>

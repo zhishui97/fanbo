@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-20 | 大模型：deepseek-flash
+  文件：frontend/news.html —— 科技新闻列表页（第 5 步）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 数据库驱动的科技新闻列表">
+  <title>科技新闻 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/news.css">
+</head>
+<body>
+  <main class="fb_shell fb_newsShell">
+    <header class="fb_hero">
+      <p class="fb_badge">第 5 步 · 数据库 → 接口 → 页面</p>
+      <h1 class="fb_newsTitle">科技新闻</h1>
+      <p class="fb_subtitle">数据来自 SQLite 数据表 fb_news，由后端接口按发布时间倒序返回。</p>
+    </header>
+
+    <section class="fb_newsApi" aria-label="接口地址">
+      <span class="fb_newsApi__label">接口地址</span>
+      <a class="fb_newsApi__link" id="fb_newsApiLink" href="/api/news" target="_blank" rel="noopener">/api/news</a>
+      <span class="fb_newsApi__count" id="fb_newsCount" role="status">加载中…</span>
+    </section>
+
+    <section class="fb_newsList" id="fb_newsList" aria-live="polite" aria-busy="true">
+      <article class="fb_newsSkeleton" aria-hidden="true">
+        <span class="fb_newsSkeleton__cover"></span>
+        <span class="fb_newsSkeleton__body">
+          <span class="fb_newsSkeleton__line fb_newsSkeleton__line--title"></span>
+          <span class="fb_newsSkeleton__line"></span>
+          <span class="fb_newsSkeleton__line fb_newsSkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_newsSkeleton" aria-hidden="true">
+        <span class="fb_newsSkeleton__cover"></span>
+        <span class="fb_newsSkeleton__body">
+          <span class="fb_newsSkeleton__line fb_newsSkeleton__line--title"></span>
+          <span class="fb_newsSkeleton__line"></span>
+          <span class="fb_newsSkeleton__line fb_newsSkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_newsSkeleton" aria-hidden="true">
+        <span class="fb_newsSkeleton__cover"></span>
+        <span class="fb_newsSkeleton__body">
+          <span class="fb_newsSkeleton__line fb_newsSkeleton__line--title"></span>
+          <span class="fb_newsSkeleton__line"></span>
+          <span class="fb_newsSkeleton__line fb_newsSkeleton__line--short"></span>
+        </span>
+      </article>
+    </section>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/news.js"></script>
+</body>
+</html>

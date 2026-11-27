@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-25 | 大模型：deepseek-flash
+  文件：frontend/rag.html —— 基于知识库的 RAG 问答页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 基于知识库的 RAG 问答">
+  <title>知识库问答 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/rag.css">
+</head>
+<body>
+  <main class="fb_shell fb_chatShell fb_ragShell">
+    <header class="fb_hero">
+      <p class="fb_badge">RAG · 知识库问答</p>
+      <h1 class="fb_chatTitle">知识库问答</h1>
+      <p class="fb_subtitle">先从已上传的知识库中检索相关片段，再把片段和问题一起发给大模型；回答会附上引用来源。</p>
+    </header>
+
+    <section class="fb_ragKbBar" aria-label="知识库状态">
+      <span class="fb_ragKbInfo" id="fb_ragKbInfo">知识库加载中…</span>
+      <a class="fb_ragKbLink" href="knowledge.html">管理知识库 →</a>
+    </section>
+
+    <section class="fb_chatApi" aria-label="接口地址与模型平台">
+      <span class="fb_chatApi__label">接口地址</span>
+      <span class="fb_chatApi__link" id="fb_ragApiLink">/api/rag/chat</span>
+      <label class="fb_chatProvider" for="fb_ragProvider">
+        <span class="fb_chatProvider__label">平台</span>
+        <select class="fb_chatProvider__select" id="fb_ragProvider">
+          <option value="siliconflow" selected>硅基流动</option>
+          <option value="qiniu">七牛云</option>
+        </select>
+      </label>
+      <span class="fb_chatApi__status" id="fb_ragStatus" role="status">就绪</span>
+    </section>
+
+    <section class="fb_chatPanel" aria-label="知识库问答窗口">
+      <div class="fb_chatMessages" id="fb_ragMessages" aria-live="polite" aria-label="知识库问答消息"></div>
+
+      <form class="fb_chatComposer" id="fb_ragForm">
+        <label class="fb_chatSrOnly" for="fb_ragInput">输入你的问题</label>
+        <textarea class="fb_chatInput" id="fb_ragInput" rows="1" maxlength="1000"
+                  placeholder="请输入你的问题…"></textarea>
+        <button class="fb_chatSend" id="fb_ragSend" type="submit">提问</button>
+      </form>
+
+      <p class="fb_chatHint">回答会附知识片段来源；发送给大模型的数据和模型返回会打印在后端控制台。知识库为空时请先去「管理知识库」上传文件。</p>
+    </section>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/rag.js"></script>
+</body>
+</html>

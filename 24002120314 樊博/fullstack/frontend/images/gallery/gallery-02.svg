@@ -1,0 +1,38 @@
+<!-- 姓名：樊博 | 学号：24002120314 | 时间：2026-11-20 | 大模型：deepseek-flash -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="硅基光电子晶圆示意图">
+  <defs>
+    <linearGradient id="fb_g2_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071528"/>
+      <stop offset="0.55" stop-color="#0d2d55"/>
+      <stop offset="1" stop-color="#0f3f4a"/>
+    </linearGradient>
+    <radialGradient id="fb_g2_wafer" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#93c5fd" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#3b82f6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#1e3a8a" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#fb_g2_bg)"/>
+  <circle cx="360" cy="210" r="150" fill="url(#fb_g2_wafer)" stroke="#60a5fa" stroke-width="2"/>
+  <g stroke="#bfdbfe" stroke-opacity="0.45" stroke-width="1.5">
+    <path d="M250 150 H470 M250 190 H470 M250 230 H470 M250 270 H470"/>
+    <path d="M290 110 V310 M330 90 V330 M370 80 V340 M410 90 V330 M450 110 V310"/>
+  </g>
+  <g fill="#5eead4">
+    <circle cx="290" cy="150" r="5"/><circle cx="370" cy="190" r="5"/><circle cx="410" cy="230" r="5"/>
+    <circle cx="330" cy="270" r="5"/><circle cx="450" cy="150" r="5"/><circle cx="290" cy="270" r="5"/>
+  </g>
+  <rect x="348" y="358" width="24" height="10" rx="3" fill="#60a5fa"/>
+  <g stroke="#60a5fa" stroke-width="2" stroke-opacity="0.65" fill="none">
+    <path d="M80 90 H200 L240 130"/>
+    <path d="M80 350 H180 L230 310"/>
+    <path d="M560 90 H500 L470 120"/>
+    <path d="M560 350 H500 L480 320"/>
+  </g>
+  <g fill="#93c5fd">
+    <circle cx="80" cy="90" r="5"/><circle cx="80" cy="350" r="5"/>
+    <circle cx="560" cy="90" r="5"/><circle cx="560" cy="350" r="5"/>
+  </g>
+  <text x="40" y="420" fill="#e8edff" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="40" font-weight="700" letter-spacing="4">SILICON</text>
+  <text x="42" y="450" fill="#93a0c9" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="18" letter-spacing="2">8 英寸硅基光电子晶圆</text>
+</svg>

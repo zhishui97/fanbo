@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-20 | 大模型：deepseek-flash
+  文件：frontend/gallery.html —— 科技图集列表页（第 6 步）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 数据库驱动的科技图文列表">
+  <title>科技图集 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+  <main class="fb_shell fb_galleryShell">
+    <header class="fb_hero">
+      <p class="fb_badge">第 6 步 · 数据库 → 接口 → 网格页面</p>
+      <h1 class="fb_galleryTitle">科技图集</h1>
+      <p class="fb_subtitle">数据来自 SQLite 数据表 fb_gallery，由后端接口按创建时间倒序返回。</p>
+    </header>
+
+    <section class="fb_galleryApi" aria-label="接口地址">
+      <span class="fb_galleryApi__label">接口地址</span>
+      <a class="fb_galleryApi__link" id="fb_galleryApiLink" href="/api/gallery" target="_blank" rel="noopener">/api/gallery</a>
+      <span class="fb_galleryApi__count" id="fb_galleryCount" role="status">加载中…</span>
+    </section>
+
+    <section class="fb_galleryGrid" id="fb_galleryGrid" aria-live="polite" aria-busy="true">
+      <article class="fb_gallerySkeleton" aria-hidden="true">
+        <span class="fb_gallerySkeleton__cover"></span>
+        <span class="fb_gallerySkeleton__body">
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--tag"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--title"></span>
+          <span class="fb_gallerySkeleton__line"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_gallerySkeleton" aria-hidden="true">
+        <span class="fb_gallerySkeleton__cover"></span>
+        <span class="fb_gallerySkeleton__body">
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--tag"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--title"></span>
+          <span class="fb_gallerySkeleton__line"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_gallerySkeleton" aria-hidden="true">
+        <span class="fb_gallerySkeleton__cover"></span>
+        <span class="fb_gallerySkeleton__body">
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--tag"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--title"></span>
+          <span class="fb_gallerySkeleton__line"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_gallerySkeleton" aria-hidden="true">
+        <span class="fb_gallerySkeleton__cover"></span>
+        <span class="fb_gallerySkeleton__body">
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--tag"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--title"></span>
+          <span class="fb_gallerySkeleton__line"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_gallerySkeleton" aria-hidden="true">
+        <span class="fb_gallerySkeleton__cover"></span>
+        <span class="fb_gallerySkeleton__body">
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--tag"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--title"></span>
+          <span class="fb_gallerySkeleton__line"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--short"></span>
+        </span>
+      </article>
+      <article class="fb_gallerySkeleton" aria-hidden="true">
+        <span class="fb_gallerySkeleton__cover"></span>
+        <span class="fb_gallerySkeleton__body">
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--tag"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--title"></span>
+          <span class="fb_gallerySkeleton__line"></span>
+          <span class="fb_gallerySkeleton__line fb_gallerySkeleton__line--short"></span>
+        </span>
+      </article>
+    </section>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/gallery.js"></script>
+</body>
+</html>

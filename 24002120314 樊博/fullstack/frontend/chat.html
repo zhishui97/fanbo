@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  姓名：樊博 | 学号：24002120314
+  时间：2026-11-25 | 大模型：deepseek-flash
+  文件：frontend/chat.html —— AI 聊天页（LLM 应用第 2 步）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="科技资讯站 · 硅基流动大模型 AI 聊天">
+  <title>AI 聊天 · 科技资讯站</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+  <main class="fb_shell fb_chatShell" data-fb-provider="siliconflow" data-fb-persona="chat">
+    <header class="fb_hero">
+      <p class="fb_badge">LLM 应用 · 第 2 步</p>
+      <h1 class="fb_chatTitle">AI 聊天</h1>
+      <p class="fb_subtitle">默认使用硅基流动，可在顶部切换平台；前端只把问题发给自己的后端 /api/chat，Key 不会出现在网页源码里。</p>
+    </header>
+
+    <section class="fb_chatApi" aria-label="接口地址与模型平台">
+      <span class="fb_chatApi__label">接口地址</span>
+      <span class="fb_chatApi__link" id="fb_chatApiLink">/api/chat</span>
+      <label class="fb_chatProvider" for="fb_chatProvider">
+        <span class="fb_chatProvider__label">平台</span>
+        <select class="fb_chatProvider__select" id="fb_chatProvider">
+          <option value="siliconflow" selected>硅基流动</option>
+          <option value="qiniu">七牛云</option>
+        </select>
+      </label>
+      <span class="fb_chatApi__status" id="fb_chatStatus" role="status">就绪</span>
+    </section>
+
+    <section class="fb_chatPanel" aria-label="AI 聊天窗口">
+      <div class="fb_chatMessages" id="fb_chatMessages" aria-live="polite" aria-label="聊天消息"></div>
+
+      <form class="fb_chatComposer" id="fb_chatForm">
+        <label class="fb_chatSrOnly" for="fb_chatInput">输入你的问题</label>
+        <textarea class="fb_chatInput" id="fb_chatInput" rows="1" maxlength="1000"
+                  placeholder="输入你的问题…"></textarea>
+        <button class="fb_chatSend" id="fb_chatSend" type="submit">发送</button>
+      </form>
+
+      <p class="fb_chatHint">Enter 发送，Shift+Enter 换行；测试多轮对话：先问“你好”，再问“我刚才问了什么？”。</p>
+    </section>
+
+    <footer class="fb_footer">
+      <p><a class="fb_backLink" href="index.html">← 返回首页</a></p>
+    </footer>
+  </main>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* 姓名：樊博 | 学号：24002120314
+   时间：2026-11-20 | 大模型：deepseek-flash
+   文件：frontend/css/database.css —— 数据库连接测试页样式 */
+
+.fb_dbShell {
+  max-width: 760px;
+}
+
+.fb_dbTitle {
+  margin-top: 16px;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.2;
+}
+
+.fb_dbPanel {
+  margin-top: 28px;
+  padding: 24px 22px;
+  border-radius: var(--fb-radius);
+  border: 1px solid var(--fb-line);
+  background: var(--fb-card);
+  backdrop-filter: blur(10px);
+}
+
+.fb_dbApi {
+  margin-bottom: 18px;
+  font-size: 13.5px;
+  color: var(--fb-muted);
+  word-break: break-all;
+}
+
+.fb_dbApi a {
+  color: var(--fb-accent-2);
+}
+
+.fb_dbForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fb_dbLabel {
+  font-size: 14px;
+  color: var(--fb-ink);
+}
+
+.fb_dbInput {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--fb-line);
+  background: rgba(11, 16, 32, 0.65);
+  color: var(--fb-ink);
+  font-size: 14px;
+  outline: none;
+}
+
+.fb_dbInput:focus {
+  border-color: var(--fb-accent);
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.15);
+}
+
+.fb_dbHint {
+  font-size: 12.5px;
+  color: var(--fb-muted);
+}
+
+.fb_dbBtn {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 11px 26px;
+  border: none;
+  border-radius: 999px;
+  font-size: 14.5px;
+  cursor: pointer;
+  color: #06211d;
+  background: linear-gradient(120deg, #5eead4, #818cf8);
+}
+
+.fb_dbBtn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* 结果区：成功绿色、失败红色 */
+.fb_dbResult {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--fb-line);
+  background: rgba(11, 16, 32, 0.45);
+  font-size: 14px;
+}
+
+.fb_dbResult--ok {
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(22, 163, 74, 0.12);
+  color: #86efac;
+}
+
+.fb_dbResult--err {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(220, 38, 38, 0.12);
+  color: #fca5a5;
+}
+
+.fb_dbResult__text {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.fb_backLink {
+  color: var(--fb-accent-2);
+  text-decoration: none;
+}
+
+.fb_backLink:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .fb_dbPanel {
+    padding: 18px 16px;
+  }
+}
